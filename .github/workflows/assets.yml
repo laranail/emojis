@@ -3,19 +3,9 @@ name: Assets
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'resources/assets/**'
-      - 'public/assets/**'
-      - 'package.json'
-      - 'vite.config.mjs'
-      - '.dev/tools/assets-check.mjs'
-      - '.github/workflows/assets.yml'
-      - 'tests/js/**'
-      - 'vitest.config.mjs'
-      - 'tsconfig.json'
-      - 'tsconfig.types.json'
-      - '.dev/tools/types.mjs'
-      - 'vite.react.config.mjs'
+    # No `paths` filter, deliberately. "Built assets match their source" is a REQUIRED check,
+    # and a filtered workflow never reports on a pull request that touches none of the listed
+    # paths, so that pull request waited forever for a context that never arrived.
   workflow_dispatch:
 
 concurrency:
